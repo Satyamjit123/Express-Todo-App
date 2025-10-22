@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Listings and Todo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+<form action="/listings" method="POST">
+  <label>Title:</label>
+    <input type="text" name="title" placeholder="Enter title" required />
+    <br><br>
+    <label>Description:</label>
+    <input type="text" name="description" placeholder="Enter description" />
+    <br><br>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<ol>
+  <% allListings.forEach(item => { %>
+    <li>
+  <strong><%= item.title %></strong>: <%= item.description %> &nbsp;&nbsp;
+  <a href="/listings/<%= item._id %>/edit">Edit</a> &nbsp;&nbsp;
+  <form action="/listings/<%= item._id %>?_method=DELETE" method="POST" style="display:inline;">
+    <button type="submit" style="border: solid; color: brown; background: none; cursor: pointer;" >
+      <i class="fa-solid fa-xmark" style="color: red;"></i>
+    </button>
+  </form>
+    </li>
+  <% }) %>
+</ol>
+
+</body>
+</html>
